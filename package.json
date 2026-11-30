@@ -159,7 +159,7 @@
   },
   "scripts": {
     "coverage": "vitest run --coverage",
-    "check": "pnpm run lint && pnpm run typecheck && pnpm test",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run typecheck:ci && pnpm run build && pnpm run check:readmes && pnpm run verify:pack && pnpm run test:coverage",
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && tsdown && node scripts/fix-dts.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:ci": "tsc -p tsconfig.ci.json --noEmit",
