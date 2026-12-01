@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-composer-history-hero-en-dark.webp">
-  <img src="docs/assets/dsh-composer-history-hero-en-light.webp" width="100%" alt="Banner de dsh-composer-history: pulsa ↑ en la primera línea del compositor para recuperar el historial; a la derecha, la pila de historial (session / persisted / workspace / [compacted]), el ticket {draft, caret} y la búsqueda Ctrl+R">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-light.webp" width="100%" alt="Banner de dsh-composer-history: pulsa ↑ en la primera línea del compositor para recuperar el historial; a la derecha, la pila de historial (session / persisted / workspace / [compacted]), el ticket {draft, caret} y la búsqueda Ctrl+R">
 </picture>
 
 # dsh-composer-history
@@ -47,11 +47,11 @@ Comportamiento puramente de UI: sin eventos de sesión, sin cambios en el agent-
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-composer-history-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-composer-history-flow-v5-light.svg" width="100%" alt="Máquina de estados DraftRecall: IDLE ⇄ BROWSING tras la puerta compartida phase=plain; ↑ en la primera línea guarda {draft, caret} y rellena lo más reciente, ↓ en la última línea o Esc restaura; Ctrl+R es una vía paralela de búsqueda que evita ambos estados; todo efecto pasa por setDraft y vive en cuatro claves localStorage">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-flow-v5-light.svg" width="100%" alt="Máquina de estados DraftRecall: IDLE ⇄ BROWSING tras la puerta compartida phase=plain; ↑ en la primera línea guarda {draft, caret} y rellena lo más reciente, ↓ en la última línea o Esc restaura; Ctrl+R es una vía paralela de búsqueda que evita ambos estados; todo efecto pasa por setDraft y vive en cuatro claves localStorage">
 </picture>
 
-![dsh-composer-history: ejecución real de terminal](docs/assets/dsh-composer-history-demo.gif)
+![dsh-composer-history: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

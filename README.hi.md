@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-composer-history-hero-en-dark.webp">
-  <img src="docs/assets/dsh-composer-history-hero-en-light.webp" width="100%" alt="dsh-composer-history बैनर: कंपोज़र की पहली लाइन पर ↑ दबाकर इतिहास रिकॉल करें; दाईं ओर इतिहास स्टैक (session / persisted / workspace / [compacted]), {draft, caret} टिकट और Ctrl+R खोज">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-light.webp" width="100%" alt="dsh-composer-history बैनर: कंपोज़र की पहली लाइन पर ↑ दबाकर इतिहास रिकॉल करें; दाईं ओर इतिहास स्टैक (session / persisted / workspace / [compacted]), {draft, caret} टिकट और Ctrl+R खोज">
 </picture>
 
 # dsh-composer-history
@@ -47,11 +47,11 @@ dsh plugin --profile <name> add dsh-composer-history
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-composer-history-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-composer-history-flow-v5-light.svg" width="100%" alt="DraftRecall स्टेट मशीन: साझा phase=plain गेट के पीछे IDLE ⇄ BROWSING; पहली लाइन पर ↑ {draft, caret} सहेजता है और नवीनतम भरता है, आख़िरी लाइन पर ↓ या Esc बहाल करता है; Ctrl+R एक समानांतर खोज लेन है जो दोनों स्टेट को छोड़ देती है; हर प्रभाव setDraft से जाता है और चार localStorage कुंजियों में रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-flow-v5-light.svg" width="100%" alt="DraftRecall स्टेट मशीन: साझा phase=plain गेट के पीछे IDLE ⇄ BROWSING; पहली लाइन पर ↑ {draft, caret} सहेजता है और नवीनतम भरता है, आख़िरी लाइन पर ↓ या Esc बहाल करता है; Ctrl+R एक समानांतर खोज लेन है जो दोनों स्टेट को छोड़ देती है; हर प्रभाव setDraft से जाता है और चार localStorage कुंजियों में रहता है">
 </picture>
 
-![dsh-composer-history का असली टर्मिनल रन](docs/assets/dsh-composer-history-demo.gif)
+![dsh-composer-history का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

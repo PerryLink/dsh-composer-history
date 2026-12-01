@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-composer-history-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-composer-history-hero-zh-light.webp" width="100%" alt="dsh-composer-history 横幅：在作曲器首行按 ↑ 召回历史；右侧是历史栈（session / persisted / workspace / [compacted]）、暂存 {draft, caret} 与 Ctrl+R 搜索覆盖层">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-zh-light.webp" width="100%" alt="dsh-composer-history 横幅：在作曲器首行按 ↑ 召回历史；右侧是历史栈（session / persisted / workspace / [compacted]）、暂存 {draft, caret} 与 Ctrl+R 搜索覆盖层">
 </picture>
 
 # dsh-composer-history
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-composer-history
 
 ## 它是什么
 
-![dsh-composer-history 真实终端运行](docs/assets/dsh-composer-history-demo.gif)
+![dsh-composer-history 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -53,8 +53,8 @@ dsh plugin --profile <name> add dsh-composer-history
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-composer-history-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-composer-history-flow-v5-light.svg" width="100%" alt="DraftRecall 状态机：IDLE ⇄ BROWSING 共用 phase=plain 门控；首行 ↑ 暂存 {draft, caret} 并填入最新条目，末行 ↓ 或 Esc 还原；Ctrl+R 是绕过状态的并行搜索通道；所有效果只走 setDraft，数据落在四个 localStorage 键">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-flow-v5-light.svg" width="100%" alt="DraftRecall 状态机：IDLE ⇄ BROWSING 共用 phase=plain 门控；首行 ↑ 暂存 {draft, caret} 并填入最新条目，末行 ↓ 或 Esc 还原；Ctrl+R 是绕过状态的并行搜索通道；所有效果只走 setDraft，数据落在四个 localStorage 键">
 </picture>
 
 </div>
