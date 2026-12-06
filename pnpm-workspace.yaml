@@ -38,7 +38,7 @@ overrides:
 # `@deepseek-ai/schemastery@3.18.3` (measured: dropping the stale rows, or
 # listing only the resolved versions, clears all three).
 minimumReleaseAgeExclude:
-  - '@deepseek-ai/* || 0.2.3-alpha.4'
+  - '@deepseek-ai/*'
   - '@deepseek-ai/cordis-plugin-include@1.2.0-alpha.3'
   - '@deepseek-ai/cordis-plugin-loader@1.2.0-alpha.3'
   - '@deepseek-ai/cordis@4.2.0-alpha.3'
