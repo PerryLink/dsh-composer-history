@@ -7,7 +7,7 @@
 
 # dsh-composer-history
 
-当前版本 `0.8.20`。
+当前版本 `0.8.21`。
 
 **像终端一样按 ↑ 找回历史——你打到一半的草稿一个字都不会丢。**
 
@@ -64,15 +64,15 @@ dsh plugin --profile <name> add dsh-composer-history
 1. **安装**（三选一）：
 
    ```sh
-   # git 通道（最新 main；等价于 git+https://github.com/PerryLink/dsh-composer-history.git）
-   dsh plugin --profile web add github:PerryLink/dsh-composer-history
-   # npm 通道（已发布版本）
+   # npm 通道（推荐；已发布版本）
    dsh plugin --profile web add dsh-composer-history
-   # tarball 通道：本仓库 pnpm pack 后
+   # tarball 通道：本仓库 pnpm pack 后（自动构建）
    dsh plugin --profile web add ./dsh-composer-history-<version>.tgz
+   # git 通道（最新 main；pnpm 11 需先允许构建脚本，见下）
+   dsh plugin --profile web add github:PerryLink/dsh-composer-history
    ```
 
-   npm 包自带构建产物；源码 checkout 须先 `pnpm run build`——客户端包检查会拒绝未构建的 bundle 启动。
+   npm / tarball 通道自带构建产物；git 通道在安装时执行 `prepare` 自动构建，但 pnpm 11 默认拦截构建脚本——把 `dsh-composer-history` 写进 profile 的 `pnpm-workspace.yaml` 的 `allowBuilds`（DSH CLI 会打印可直接粘贴的行）。
 
 2. **最小配置**（默认即可用；bundle patch 只插入一行，其余取 `Config` 默认值）：
 
@@ -410,7 +410,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| 宿主 | DeepSeek Harness `dsh-v0.2.2-rc.4`（2026-11-18 验证）：`engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`；P0 兼容路径已有回归测试。 |
+| 宿主 | DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-09 验证）：`engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`；完整门禁链 + profile 安装冒烟通过。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 平台 | 仅 Web GUI（客户端插件；浏览器本地存储；无网络、无原生代码） |
 | 模型 | 任意（不发模型请求——纯 UI 行为） |

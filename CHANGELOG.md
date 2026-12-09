@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.21] - 2026-12-09
+
+### Fixed
+
+- **The `github:` install channel produced an unloadable package.** `lib/` is gitignored and the package had no `prepare` script, so `dsh plugin add github:PerryLink/dsh-composer-history` installed a package whose entry file did not exist. `prepare` now runs the build; the README documents the pnpm 11 `allowBuilds` step.
+- **Compatibility stamps** now name 0.2.3-alpha.4 and the three-arm `engines.dsh` range.
+
 
 ## [0.8.20] - 2026-12-05
 

@@ -62,12 +62,12 @@ Comportamento puramente de UI: sem eventos de sessão, sem mudanças no agent-lo
 1. **Instalar** (escolha um canal):
 
    ```sh
-   # canal git (main mais recente; equivale a git+https://github.com/PerryLink/dsh-composer-history.git)
-   dsh plugin --profile web add github:PerryLink/dsh-composer-history
-   # canal npm (versões publicadas)
+   # canal npm (recomendado; versões publicadas)
    dsh plugin --profile web add dsh-composer-history
-   # canal tarball: após pnpm pack neste repositório
+   # canal tarball: pnpm pack neste repositório (compila automaticamente), depois
    dsh plugin --profile web add ./dsh-composer-history-<version>.tgz
+   # canal git (main mais recente; pnpm 11 exige permitir o script de build, veja abaixo)
+   dsh plugin --profile web add github:PerryLink/dsh-composer-history
    ```
 
    O pacote npm já traz os bundles construídos; um checkout do código-fonte precisa ser construído antes (`pnpm run build`) — a checagem do pacote cliente se recusa a iniciar com um bundle sem build.
@@ -408,7 +408,7 @@ O único ponto de acoplamento é o DOM privado do host (`div[data-composer-input
 
 | Superfície | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (verificado em 2026-11-18): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; os caminhos de compatibilidade P0 têm testes de regressão. |
+| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (verificado em 2026-12-09): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; cadeia de gates + smoke de instalação de perfil aprovados. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Plataformas | Apenas Web GUI (plugin cliente; armazenamento local do navegador; sem rede, sem código nativo) |
 | Modelo | Qualquer (sem requisições ao modelo — comportamento de UI puro) |

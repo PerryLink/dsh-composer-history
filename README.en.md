@@ -7,7 +7,7 @@
 
 # dsh-composer-history
 
-Current version `0.8.20`.
+Current version `0.8.21`.
 
 **Press ↑ like it's a terminal — and keep your half-typed draft intact.**
 
@@ -60,15 +60,15 @@ Pure UI behavior: no session events, no agent-loop changes, no model requests. R
 1. **Install** (pick one channel):
 
    ```sh
-   # git channel (latest main; equivalent to git+https://github.com/PerryLink/dsh-composer-history.git)
-   dsh plugin --profile web add github:PerryLink/dsh-composer-history
-   # npm channel (published releases)
+   # npm channel (recommended; published releases)
    dsh plugin --profile web add dsh-composer-history
-   # tarball channel: pnpm pack in this repo, then
+   # tarball channel: pnpm pack in this repo (builds automatically), then
    dsh plugin --profile web add ./dsh-composer-history-<version>.tgz
+   # git channel (latest main; pnpm 11 needs the build script allowed, see below)
+   dsh plugin --profile web add github:PerryLink/dsh-composer-history
    ```
 
-   The npm package ships the built bundles; a source checkout must be built first (`pnpm run build`) — the client-package check refuses to boot against an unbuilt bundle.
+   The npm / tarball channels ship prebuilt artifacts. The git channel runs `prepare` during install and builds the bundles, but pnpm 11 blocks build scripts by default — add `dsh-composer-history` to `allowBuilds` in the profile's `pnpm-workspace.yaml` (the DSH CLI prints a paste-ready entry).
 
 2. **Minimal config** (defaults are fine; the bundle patch inserts one row and the `Config` schema supplies the rest):
 
@@ -410,7 +410,7 @@ The one coupling point is host-private DOM (`div[data-composer-input]`), recorde
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (verified 2026-11-18): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; the P0 compatibility paths have regression tests. |
+| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (verified 2026-12-09): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; full gate chain + profile install smoke passed. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Platforms | Web GUI only (client plugin; browser-local storage; no network, no native code) |
 | Model | Any (no model requests — pure UI behavior) |

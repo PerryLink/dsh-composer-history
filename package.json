@@ -1,6 +1,6 @@
 {
   "name": "dsh-composer-history",
-  "version": "0.8.20",
+  "version": "0.8.21",
   "description": "Terminal-style input history for the DeepSeek Harness web composer: edge-first arrows with exact draft/caret restore, browser-local persisted history, Ctrl+R reverse search, workspace-scoped recall, and fully configurable keys — plus sliding-context awareness (compaction summaries join recall/search, a compaction notice with one-click /compact fill) layered on the ordinary composer draft only.",
   "packageManager": "pnpm@11.7.0",
   "repository": {
@@ -169,6 +169,7 @@
     "lint": "oxlint",
     "check:readmes": "node scripts/check-readmes.mjs",
     "verify:pack": "node scripts/verify-pack.mjs",
+    "prepare": "pnpm run build",
     "prepublishOnly": "pnpm run check:readmes && pnpm run build && pnpm run test"
   },
   "license": "Apache-2.0",

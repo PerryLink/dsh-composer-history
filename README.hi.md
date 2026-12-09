@@ -62,12 +62,12 @@ dsh plugin --profile <name> add dsh-composer-history
 1. **इंस्टॉल करें** (कोई एक चैनल चुनें):
 
    ```sh
-   # git चैनल (नवीनतम main; git+https://github.com/PerryLink/dsh-composer-history.git के बराबर)
-   dsh plugin --profile web add github:PerryLink/dsh-composer-history
-   # npm चैनल (प्रकाशित रिलीज़)
+   # npm चैनल (अनुशंसित; प्रकाशित संस्करण)
    dsh plugin --profile web add dsh-composer-history
-   # tarball चैनल: इस रेपो में pnpm pack के बाद
+   # tarball चैनल: इस रिपॉज़िटरी में pnpm pack (स्वतः बिल्ड), फिर
    dsh plugin --profile web add ./dsh-composer-history-<version>.tgz
+   # git चैनल (नवीनतम main; pnpm 11 में बिल्ड स्क्रिप्ट की अनुमति चाहिए, नीचे देखें)
+   dsh plugin --profile web add github:PerryLink/dsh-composer-history
    ```
 
    npm पैकेज बने हुए बंडल के साथ आता है; सोर्स checkout को पहले बनाना होता है (`pnpm run build`) — क्लाइंट-पैकेज जाँच बिना बने बंडल के बूट होने से मना कर देती है।
@@ -408,7 +408,7 @@ harness कोर हर dsh सत्र को स्लाइडिंग क
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (2026-11-18 सत्यापित): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; P0 संगतता पथों के रिग्रेशन टेस्ट हैं। |
+| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-09 को सत्यापित): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; पूर्ण गेट श्रृंखला + प्रोफ़ाइल इंस्टॉल स्मोक पास। |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | प्लेटफ़ॉर्म | केवल Web GUI (क्लाइंट प्लगइन; ब्राउज़र-लोकल स्टोरेज; कोई नेटवर्क नहीं, कोई नेटिव कोड नहीं) |
 | मॉडल | कोई भी (कोई मॉडल अनुरोध नहीं — शुद्ध UI व्यवहार) |
