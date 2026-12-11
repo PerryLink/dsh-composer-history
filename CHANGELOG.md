@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.22] - 2026-12-11
+
+### Fixed
+
+- **↑/↓ no longer steal caret movement inside a soft-wrapped single line (#29).** In the default `logical` mode a draft without a hard newline was treated as an edge at every caret offset, so a long auto-wrapped line recalled history instead of moving the caret. The interceptor now detects a soft-wrapped single line from the composer's rendered height and only recalls at the absolute start/end; unwrapped one-line drafts keep the original behaviour (↑/↓ at any caret recalls history).
+
 ## [0.8.21] - 2026-12-09
 
 ### Fixed

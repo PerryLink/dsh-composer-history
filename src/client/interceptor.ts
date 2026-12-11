@@ -16,7 +16,7 @@
  */
 
 import {
-  DraftRecall, composeHistory, downAtLogicalEdge, effectiveKinds, extractHistory, upAtLogicalEdge,
+  DraftRecall, composeHistory, logicalEdgeVerdict, effectiveKinds, extractHistory,
   type HistoryNodeView, type RecallEffect, type RecallState,
 } from './recall.ts'
 import {
@@ -125,12 +125,32 @@ export function createComposerHistory(host: ComposerHistoryHost, config: Compose
     }
   }
 
+  /**
+   * Whether a single-line draft occupies more than one visual row. A
+   * contenteditable composer auto-grows, so its border-box height (or
+   * scrollHeight on a fixed-height host) exceeds one line-height once the
+   * text soft-wraps. Non-DOM doubles in tests have neither, and the answer
+   * stays `false` (plain logical behaviour).
+   */
+  const singleLineWraps = (composer: ComposerElement, draft: string): boolean => {
+    if (draft.includes('\n')) return false
+    const element = composer as unknown as HTMLElement
+    const rect = typeof element.getBoundingClientRect === 'function' ? element.getBoundingClientRect() : undefined
+    const scrollHeight = typeof element.scrollHeight === 'number' ? element.scrollHeight : 0
+    const height = Math.max(rect?.height ?? 0, scrollHeight)
+    if (height <= 0) return false
+    const view = element.ownerDocument?.defaultView
+    const lineHeight = view === undefined || view === null ? Number.NaN : Number.parseFloat(view.getComputedStyle(element).lineHeight)
+    if (!Number.isFinite(lineHeight) || lineHeight <= 0) return false
+    return height > lineHeight * 1.5
+  }
+
   const edgeVerdicts = (composer: ComposerElement, draft: string, caret: number): { upEdge: boolean; downEdge: boolean } => {
     if (config.edgeMode === 'visual') {
       const spans = host.visualSpans?.(composer, draft) ?? [{ start: 0, end: draft.length }]
       return { upEdge: upAtFirstVisualLine(spans, caret), downEdge: downAtLastVisualLine(spans, caret) }
     }
-    return { upEdge: upAtLogicalEdge(draft, caret), downEdge: downAtLogicalEdge(draft, caret) }
+    return logicalEdgeVerdict(draft, caret, singleLineWraps(composer, draft))
   }
 
   /** Fresh merged history for this key press: supplemental entries, then the current session's. */

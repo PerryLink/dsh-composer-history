@@ -7,7 +7,7 @@
 
 # dsh-composer-history
 
-Current version `0.8.21`.
+Current version `0.8.22`.
 
 **Press ↑ like it's a terminal — and keep your half-typed draft intact.**
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  DraftRecall, composeHistory, downAtLogicalEdge, effectiveKinds, extractHistory, hasActiveTriggerToken, upAtLogicalEdge,
+  DraftRecall, composeHistory, downAtLogicalEdge, effectiveKinds, extractHistory, hasActiveTriggerToken, logicalEdgeVerdict, upAtLogicalEdge,
   type HistoryNodeView, type RecallKeyFrame, type RecallOptions,
 } from '../src/client/recall.ts'
 
@@ -129,6 +129,16 @@ describe('logical edge predicates', () => {
   it('down edge: single-line draft is always at the bottom', () => {
     expect(downAtLogicalEdge('hello', 0)).toBe(true)
     expect(downAtLogicalEdge('hello', 5)).toBe(true)
+  })
+
+  it('wrapped single-line draft: the edge is the absolute boundary, not every caret', () => {
+    expect(logicalEdgeVerdict('x'.repeat(200), 0, true)).toEqual({ upEdge: true, downEdge: false })
+    expect(logicalEdgeVerdict('x'.repeat(200), 120, true)).toEqual({ upEdge: false, downEdge: false })
+    expect(logicalEdgeVerdict('x'.repeat(200), 200, true)).toEqual({ upEdge: false, downEdge: true })
+  })
+
+  it('unwrapped single-line draft keeps the original logical behaviour', () => {
+    expect(logicalEdgeVerdict('hello', 5, false)).toEqual({ upEdge: true, downEdge: true })
   })
 
   it('down edge: caret after the last newline is the bottom line', () => {

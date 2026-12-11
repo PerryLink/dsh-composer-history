@@ -209,6 +209,22 @@ export function downAtLogicalEdge(draft: string, caret: number): boolean {
 }
 
 /**
+ * Logical-mode verdict for a draft that has no hard newline but is rendered
+ * as several visual rows (soft wrap). The plain logical predicates call a
+ * one-line draft an edge everywhere, which is correct only when the whole
+ * draft is one visual row; when it wraps, ↑/↓ must move the caret inside the
+ * draft and only recall history at the absolute boundaries.
+ * @param draft - the composer text.
+ * @param caret - the caret offset.
+ * @param wrapped - whether the single-line draft occupies more than one visual row.
+ * @returns the up/down edge verdicts.
+ */
+export function logicalEdgeVerdict(draft: string, caret: number, wrapped: boolean): { upEdge: boolean; downEdge: boolean } {
+  if (!wrapped) return { upEdge: upAtLogicalEdge(draft, caret), downEdge: downAtLogicalEdge(draft, caret) }
+  return { upEdge: caret <= 0, downEdge: caret >= draft.length }
+}
+
+/**
  * Keyboard/composition/selection gate shared by every key. Modifier sets
  * allowed: none, or Ctrl alone on the arrows when enableCtrlAlias is on.
  * @param frame - the key press facts.
