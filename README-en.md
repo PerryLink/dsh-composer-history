@@ -7,7 +7,7 @@
 
 # dsh-composer-history
 
-Current version `0.8.25`.
+Current version `0.8.26`.
 
 **Press ↑ like it's a terminal — and keep your half-typed draft intact.**
 
@@ -147,9 +147,9 @@ keydown ──interceptor──▶ setDraft ──▶ draft ──Enter──▶
 
 ### Examples
 
-![dsh-composer-history: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
+![dsh-composer-history: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 

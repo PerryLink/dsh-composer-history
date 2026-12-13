@@ -7,7 +7,7 @@
 
 # dsh-composer-history
 
-当前版本 `0.8.25`。
+当前版本 `0.8.26`。
 
 **像终端一样按 ↑ 找回历史——你打到一半的草稿一个字都不会丢。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-composer-history
 
 ## 它是什么
 
-![dsh-composer-history 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
+![dsh-composer-history 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 它把终端的输入历史搬进 DeepSeek Harness 的 Web 作曲器：光标在首行时按 ↑ 召回上一条你发过的消息，光标不在首行时 ↑/↓ 照常移动光标，绝不抢键。
 
