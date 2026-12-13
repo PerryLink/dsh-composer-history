@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.8.27] - 2026-12-13
+
+### Changed
+
+- **The README hero is now a real DSH Web UI screenshot.** `docs/assets/dsh-composer-history-hero-real.png` is a 1440×900 framebuffer capture of the Plugins page on `dsh-v0.3.0-rc.1` (2026-12-13) with the Composer History plugin installed and enabled; all five READMEs reference it and label it as a real screenshot instead of the synthetic banner. The old synthetic hero WebPs stay in `docs/assets/` but are no longer referenced. `screenshots.json` and `capture.json` record `real: true`, the capture command, the Playwright selector, and the observed blocker: the browser half is rejected by the 0.3.0-rc.1 client-modules loader (`the Client face of dsh-composer-history exports a Config schema; synced configuration requires the Host schema alone`), so the Ctrl+R overlay and the auto settings form do not mount and the hero records the reproducible Plugins-page surface. No code/API change.
+
 ## [0.8.26] - 2026-12-13
 
 ### Changed

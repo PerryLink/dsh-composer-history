@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-light.webp" width="100%" alt="dsh-composer-history बैनर: कंपोज़र की पहली लाइन पर ↑ दबाकर इतिहास रिकॉल करें; दाईं ओर इतिहास स्टैक (session / persisted / workspace / [compacted]), {draft, caret} टिकट और Ctrl+R खोज">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-composer-history प्लगइन Plugins पेज पर इंस्टॉल और सक्षम (Installed plugins सूची, Composer History पंक्ति)">
 </picture>
+
+*DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-composer-history Plugins पेज पर इंस्टॉल और सक्षम (1440×900, dsh-v0.3.0-rc.1, 2026-12-13 को कैप्चर)।*
 
 # dsh-composer-history
 
@@ -53,7 +54,7 @@ dsh plugin --profile <name> add dsh-composer-history
 
 ![dsh-composer-history का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
-*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं); ऊपर का hero PNG DSH Web UI का वास्तविक स्क्रीनशॉट है।*
 
 </div>
 
@@ -448,7 +449,7 @@ pnpm run check:readmes # पाँच भाषाओं के README की �
 pnpm run verify:pack   # पैक-सतह जाँच
 ```
 
-README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (hero के लिए Pillow, संरचना चित्र के लिए हाथ से लिखा SVG) और दोबारा चलाना सुरक्षित है: `python scripts/gen-readme-assets.py` `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg` लिखता है (hero स्थानीयकृत, संरचना चित्र केवल कमांड टोकन, पाँचों भाषाओं में साझा)।
+hero बैनर `docs/assets/dsh-composer-history-hero-real.png` DSH Web UI का वास्तविक 1440×900 स्क्रीनशॉट है (dsh-v0.3.0-rc.1), जिसका कैप्चर कमांड और सिलेक्टर [`capture.json`](capture.json) में दर्ज है; संरचना चित्र अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनता है (हाथ से लिखा SVG, केवल कमांड टोकन, पाँचों भाषाओं में साझा)। `python scripts/gen-readme-assets.py` अब भी `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg` लिखता है; पुराने सिंथेटिक hero WebP `docs/assets/` में बने रहते हैं और अब संदर्भित नहीं होते।
 
 विषय: `deepseek-harness` · `dsh` · `dsh-plugin` · `web-gui` · `input-history` · `keyboard-shortcuts` · `compaction` · `sliding-context` · `typescript`
 

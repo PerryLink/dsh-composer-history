@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-en-light.webp" width="100%" alt="dsh-composer-history banner: pressing ↑ on the composer's first line recalls history; the right side shows the history stack (session / persisted / workspace / [compacted]), the stashed {draft, caret} ticket and the Ctrl+R search overlay">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="Real screenshot of the DSH Web UI: the dsh-composer-history plugin installed and enabled on the Plugins page (Installed plugins list, Composer History row)">
 </picture>
+
+*Real screenshot of the DSH Web UI: dsh-composer-history installed and enabled on the Plugins page (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).*
 
 # dsh-composer-history
 
-Current version `0.8.26`.
+Current version `0.8.27`.
 
 **Press ↑ like it's a terminal — and keep your half-typed draft intact.**
 
@@ -149,7 +150,7 @@ keydown ──interceptor──▶ setDraft ──▶ draft ──Enter──▶
 
 ![dsh-composer-history: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
-*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot); the hero PNG above is a real screenshot of the DSH Web UI.*
 
 These are the plugin's real entry points; install once, then call one.
 
@@ -450,7 +451,7 @@ pnpm run check:readmes # five-language README consistency gate
 pnpm run verify:pack   # pack-surface check
 ```
 
-The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the hero, hand-written SVG for the structure figure) and are safe to re-run: `python scripts/gen-readme-assets.py` writes `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg` (localized hero, token-only structure figure shared by all five languages).
+The hero banner `docs/assets/dsh-composer-history-hero-real.png` is a real 1440×900 screenshot of the DSH Web UI on dsh-v0.3.0-rc.1, with its capture command and selector recorded in [`capture.json`](capture.json); the structure figure is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, token-only, shared by all five languages). `python scripts/gen-readme-assets.py` still writes `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`; the older synthetic hero WebPs stay in `docs/assets/` and are no longer referenced.
 
 Topics: `deepseek-harness` · `dsh` · `dsh-plugin` · `web-gui` · `input-history` · `keyboard-shortcuts` · `compaction` · `sliding-context` · `typescript`
 

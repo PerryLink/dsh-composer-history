@@ -1,16 +1,70 @@
 [
   {
-    "path": "docs/assets/dsh-composer-history-hero.png",
+    "path": "docs/assets/dsh-composer-history-hero-real.png",
     "kind": "hero",
-    "alt": "dsh-composer-history terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-composer-history test run; 296 tests passed.",
-    "illustrative": true
+    "alt": "Real screenshot of the DSH Web UI: the dsh-composer-history plugin installed and enabled under Installed plugins on the Plugins page",
+    "caption": "Real screenshot of the DSH Web UI: dsh-composer-history installed and enabled on the Plugins page (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).",
+    "real": true,
+    "illustrative": false,
+    "capturedAt": "2026-12-13",
+    "dshVersion": "dsh-v0.3.0-rc.1",
+    "viewport": "1440x900",
+    "sha256": "6d8cac941bfe2063f0dce11e1fd2b49db2900846a4e54a654dd7deb270c4c148",
+    "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3122",
+    "selector": "[data-plugin-package=\"dsh-composer-history\"]",
+    "notes": "The browser half does not activate on this host line: the boot log reports 'dsh-composer-history: failed: Error: client-modules: the Client face of dsh-composer-history exports a Config schema; synced configuration requires the Host schema alone', so the Ctrl+R overlay (aria-label='Search composer history') and the auto settings form never mount. The hero therefore shows the reproducible Plugins-page surface; capture.json records the evidence for the blocked surfaces."
   },
   {
     "path": "docs/assets/dsh-composer-history-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-composer-history terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "real": false,
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-composer-history-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-composer-history banner (zh, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-composer-history-hero-zh-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-composer-history banner (zh, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-composer-history-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-composer-history banner (en, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-composer-history-hero-en-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-composer-history banner (en, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-composer-history-hero.png",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-composer-history hero",
+    "caption": "Superseded synthetic hero, kept for history.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
   }
 ]

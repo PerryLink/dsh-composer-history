@@ -1,18 +1,52 @@
 {
   "schema": "dsh-capture/v1",
   "repository": "dsh-composer-history",
-  "storyboard": [
-    "$ pnpm test"
-  ],
-  "commands": [
-    "pnpm test"
-  ],
-  "renderer": "plugins/_archive/growth/2026-10-17/asset-tools/render.mjs",
-  "size": {
-    "hero": "1280x720",
-    "gif": "960x540",
-    "gifSeconds": 4
+  "real": true,
+  "capturedAt": "2026-12-13",
+  "dshVersion": "dsh-v0.3.0-rc.1",
+  "environment": {
+    "hostCheckout": "/home/yy/deepseek-harness (read-only; CLI run through node --import tsx/esm apps/cli/src/bin.ts)",
+    "dshHome": "isolated mktemp profile under /tmp (not the user's DSH_HOME)",
+    "profile": "web",
+    "install": "dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-composer-history",
+    "server": "dsh web --no-open --port 3122",
+    "browser": "Playwright Chromium 149 headless, viewport 1440x900, --no-sandbox",
+    "network": "no model credentials configured; capture never sends a prompt successfully"
   },
-  "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "commands": [
+    "DSH_HOME=<isolated> dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-composer-history",
+    "DSH_HOME=<isolated> dsh web --no-open --port 3122",
+    "playwright: goto <token URL> -> Plugins -> Installed plugins -> Composer History card -> screenshot"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/assets/dsh-composer-history-hero-real.png",
+      "kind": "hero",
+      "surface": "Plugins page -> Installed plugins -> Composer History card",
+      "size": "1440x900",
+      "bytes": 135707,
+      "sha256": "6d8cac941bfe2063f0dce11e1fd2b49db2900846a4e54a654dd7deb270c4c148",
+      "selector": "[data-plugin-package=\"dsh-composer-history\"]",
+      "assertions": [
+        "the Plugins page renders the real DSH Web UI sidebar (New Session / Plugins / Automation tasks / More)",
+        "the Installed plugins section lists the Composer History card with the tagline 'Press ↑ like it's a terminal — and keep your half-typed draft intact.'",
+        "the Composer History row enable switch is on (aria-checked=true)"
+      ]
+    }
+  ],
+  "blockedSurfaces": [
+    {
+      "surface": "composer recall / Ctrl+R reverse-search overlay (the plugin's primary UI)",
+      "status": "browser half never activates",
+      "evidence": "The host boot log reports 'web boot: warning: 1 entry did not activate' followed by 'dsh-composer-history: failed: Error: client-modules: the Client face of dsh-composer-history exports a Config schema; synced configuration requires the Host schema alone'. In a real session the composer still renders and accepts typing, but pressing Ctrl+R does not open the overlay ([aria-label=\"Search composer history\"] count = 0) and ↑ does not recall history.",
+      "selector": "[aria-label=\"Search composer history\"]"
+    },
+    {
+      "surface": "auto settings form (ctx.settings.configure({ auto: true }))",
+      "status": "not rendered",
+      "evidence": "The plugin's package detail page and row detail expose no settings section ([data-plugin-config] inputs = 0), because the settings page registration lives on the client half that failed to activate.",
+      "selector": "[data-plugin-config]"
+    }
+  ],
+  "notes": "Screenshots are real framebuffer captures of the running DSH Web UI (no mockup rendering, no DOM/CSS overrides). Because the browser half cannot activate on this host line, the hero records the reproducible Plugins-page install surface; the blocked surfaces and the exact boot error are recorded above rather than worked around."
 }

@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-zh-light.webp" width="100%" alt="dsh-composer-history 横幅：在作曲器首行按 ↑ 召回历史；右侧是历史栈（session / persisted / workspace / [compacted]）、暂存 {draft, caret} 与 Ctrl+R 搜索覆盖层">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-composer-history 已安装并在「插件」页启用（Installed plugins 列表中的 Composer History 一行）">
 </picture>
+
+*DSH Web UI 真实截图：dsh-composer-history 已在插件页安装并启用（1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
 
 # dsh-composer-history
 
-当前版本 `0.8.26`。
+当前版本 `0.8.27`。
 
 **像终端一样按 ↑ 找回历史——你打到一半的草稿一个字都不会丢。**
 
@@ -42,7 +43,7 @@ dsh plugin --profile <name> add dsh-composer-history
 
 ![dsh-composer-history 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-demo.gif)
 
-*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图；上方 hero PNG 为 DSH Web UI 真实截图。*
 
 它把终端的输入历史搬进 DeepSeek Harness 的 Web 作曲器：光标在首行时按 ↑ 召回上一条你发过的消息，光标不在首行时 ↑/↓ 照常移动光标，绝不抢键。
 
@@ -450,7 +451,7 @@ pnpm run check:readmes # 五语 README 一致性门禁
 pnpm run verify:pack   # 发布文件齐全 + 被 package.json files[] 覆盖
 ```
 
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画 hero，手写 SVG 画结构图），可重复执行：`python scripts/gen-readme-assets.py` 写出 `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`（hero 按语言本地化，结构图只有命令 token，五语共用）。
+hero 横幅 `docs/assets/dsh-composer-history-hero-real.png` 是 DSH Web UI 的真实截图（1440×900，dsh-v0.3.0-rc.1），采集命令与选择器记录在 [`capture.json`](capture.json)；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，只有命令 token，五语共用）。`python scripts/gen-readme-assets.py` 仍会写出 `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`；旧的合成 hero WebP 保留在 `docs/assets/` 中不删，但 README 已不再引用。
 
 Topics：`deepseek-harness` · `dsh` · `dsh-plugin` · `web-gui` · `input-history` · `keyboard-shortcuts` · `compaction` · `sliding-context` · `typescript`
 
