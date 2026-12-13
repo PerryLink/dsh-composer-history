@@ -409,7 +409,7 @@ El único punto de acoplamiento es el DOM privado del host (`div[data-composer-i
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (verificado el 2026-12-09): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; cadena de puertas + prueba de instalación de perfil superadas. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado el 2026-12-12): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; cadena de puertas + prueba de instalación de perfil superadas. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Plataformas | Solo Web GUI (plugin cliente; almacenamiento local del navegador; sin red, sin código nativo) |
 | Modelo | Cualquiera (sin peticiones al modelo — comportamiento de UI puro) |

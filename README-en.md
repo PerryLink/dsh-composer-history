@@ -411,7 +411,7 @@ The one coupling point is host-private DOM (`div[data-composer-input]`), recorde
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (verified 2026-12-09): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; full gate chain + profile install smoke passed. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verified 2026-12-12): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; full gate chain + profile install smoke passed. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Platforms | Web GUI only (client plugin; browser-local storage; no network, no native code) |
 | Model | Any (no model requests — pure UI behavior) |
