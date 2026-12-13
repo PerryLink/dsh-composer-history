@@ -167,7 +167,12 @@ describe('built client bundle', () => {
     expect(module.name).toBe('dsh-composer-history')
     expect(module.inject).toEqual(['conversation', 'sessions', 'inputTriggers', 'configForms', 'uiConversation'])
     expect(typeof module.apply).toBe('function')
-    expect(typeof module.Config).toBe('function')
+    // The Host face owns the Config schema. A Client face that exports one
+    // keeps Cordis's own configuration, so client-modules refuses the synced
+    // values ("synced configuration requires the Host schema alone") and the
+    // whole browser half stays inactive. The packed bundle must not carry it.
+    expect(module).not.toHaveProperty('Config')
+    expect(typeof module.resolveConfig).toBe('function')
   })
 
   it('apply() installs the window-capture listeners without touching services', () => {

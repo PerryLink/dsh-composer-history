@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.8.28] - 2026-12-13
+
+### Fixed
+
+- **The browser half activates on DeepSeek Harness 0.3.0-rc.1 again.** The Client entry re-exported the plugin's `Config` schema from `src/client/config.ts`. client-modules refuses a Client face that carries a schema (`the Client face of dsh-composer-history exports a Config schema; synced configuration requires the Host schema alone`) because a Client schema keeps Cordis's own configuration and cannot also receive the Host-synced values; the rejected entry left Ctrl+R search, ↑ recall, and the generated settings form unmounted. The Config schema now lives only on the Host face (`src/index.ts`, unchanged) and the Client entry exports `resolveConfig` and the plain config type without the schema. Regression: `tests/client-face.spec.ts` asserts the Client entry has no `Config` property while keeping the runtime surface, and the built-bundle smoke test asserts the packed `lib/client.js` exports no `Config`.
+
+### Changed
+
+- **The README hero is now a real screenshot of the plugin's primary UI.** `docs/assets/dsh-composer-history-hero-real.png` is a 1440×900 capture of the Ctrl+R reverse-search overlay open over a real session composer on `dsh-v0.3.0-rc.1` (2026-12-13), listing five browser-local history entries plus the session's message; all five READMEs and `screenshots.json`/`capture.json` describe the real surface, and `capture.json#blockedSurfaces` is empty again.
+
 ## [0.8.27] - 2026-12-13
 
 ### Changed

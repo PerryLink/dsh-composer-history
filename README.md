@@ -1,14 +1,14 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-composer-history 已安装并在「插件」页启用（Installed plugins 列表中的 Composer History 一行）">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="DSH Web UI 真实截图：真实会话里打开的 Ctrl+R 反向搜索浮层（列出 6 条历史，含会话消息与浏览器本地持久化条目）">
 </picture>
 
-*DSH Web UI 真实截图：dsh-composer-history 已在插件页安装并启用（1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
+*DSH Web UI 真实截图：真实会话里打开的反向搜索浮层（1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
 
 # dsh-composer-history
 
-当前版本 `0.8.27`。
+当前版本 `0.8.28`。
 
 **像终端一样按 ↑ 找回历史——你打到一半的草稿一个字都不会丢。**
 
@@ -451,7 +451,7 @@ pnpm run check:readmes # 五语 README 一致性门禁
 pnpm run verify:pack   # 发布文件齐全 + 被 package.json files[] 覆盖
 ```
 
-hero 横幅 `docs/assets/dsh-composer-history-hero-real.png` 是 DSH Web UI 的真实截图（1440×900，dsh-v0.3.0-rc.1），采集命令与选择器记录在 [`capture.json`](capture.json)；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，只有命令 token，五语共用）。`python scripts/gen-readme-assets.py` 仍会写出 `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`；旧的合成 hero WebP 保留在 `docs/assets/` 中不删，但 README 已不再引用。
+hero 横幅 `docs/assets/dsh-composer-history-hero-real.png` 是 DSH Web UI 的真实截图（1440×900，dsh-v0.3.0-rc.1），拍的是真实会话里打开的 Ctrl+R 反向搜索浮层，采集命令与选择器记录在 [`capture.json`](capture.json)；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，只有命令 token，五语共用）。`python scripts/gen-readme-assets.py` 仍会写出 `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`；旧的合成 hero WebP 保留在 `docs/assets/` 中不删，但 README 已不再引用。
 
 Topics：`deepseek-harness` · `dsh` · `dsh-plugin` · `web-gui` · `input-history` · `keyboard-shortcuts` · `compaction` · `sliding-context` · `typescript`
 

@@ -1,14 +1,14 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="Real screenshot of the DSH Web UI: the dsh-composer-history plugin installed and enabled on the Plugins page (Installed plugins list, Composer History row)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="Real screenshot of the DSH Web UI: the Ctrl+R reverse-search overlay open over a real session composer">
 </picture>
 
-*Real screenshot of the DSH Web UI: dsh-composer-history installed and enabled on the Plugins page (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).*
+*Real screenshot of the DSH Web UI: the composer-history reverse-search overlay open in a real session (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).*
 
 # dsh-composer-history
 
-Current version `0.8.27`.
+Current version `0.8.28`.
 
 **Press ↑ like it's a terminal — and keep your half-typed draft intact.**
 
@@ -451,7 +451,7 @@ pnpm run check:readmes # five-language README consistency gate
 pnpm run verify:pack   # pack-surface check
 ```
 
-The hero banner `docs/assets/dsh-composer-history-hero-real.png` is a real 1440×900 screenshot of the DSH Web UI on dsh-v0.3.0-rc.1, with its capture command and selector recorded in [`capture.json`](capture.json); the structure figure is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, token-only, shared by all five languages). `python scripts/gen-readme-assets.py` still writes `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`; the older synthetic hero WebPs stay in `docs/assets/` and are no longer referenced.
+The hero banner `docs/assets/dsh-composer-history-hero-real.png` is a real 1440×900 screenshot of the DSH Web UI on dsh-v0.3.0-rc.1, showing the Ctrl+R reverse-search overlay open over a real session composer, with its capture command and selector recorded in [`capture.json`](capture.json); the structure figure is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, token-only, shared by all five languages). `python scripts/gen-readme-assets.py` still writes `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`; the older synthetic hero WebPs stay in `docs/assets/` and are no longer referenced.
 
 Topics: `deepseek-harness` · `dsh` · `dsh-plugin` · `web-gui` · `input-history` · `keyboard-shortcuts` · `compaction` · `sliding-context` · `typescript`
 

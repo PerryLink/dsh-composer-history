@@ -50,7 +50,12 @@ import { hintFor, hintText, noteUsage } from './insights.ts'
 import { createDraftHint, createTransientNotice } from './notice.ts'
 import { exportBackupJson, importBackupJson, type ImportReport } from './backup.ts'
 
-export { Config, resolveConfig } from './config.ts'
+// No `Config` export here: the Host face owns the schema. A Client face that
+// exports a Config schema keeps Cordis's own configuration and cannot receive
+// the Host-synced values — the client-modules boot then fails the entry with
+// "synced configuration requires the Host schema alone". `resolveConfig` and
+// the plain type remain exported for the compat workflow's artifact smoke.
+export { resolveConfig } from './config.ts'
 export type { ComposerHistoryConfig } from './config.ts'
 export type { RecallEffect, RecallOptions, RecallState } from './recall.ts'
 // Composer DOM face: exported so the compat workflow's jsdom web-behavior

@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="Captura de pantalla real de la DSH Web UI: el plugin dsh-composer-history instalado y habilitado en la página Plugins (lista de plugins instalados, fila Composer History)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-composer-history/main/docs/assets/dsh-composer-history-hero-real.png" width="100%" alt="Captura de pantalla real de la DSH Web UI: el panel de búsqueda inversa Ctrl+R abierto sobre el compositor de una sesión real">
 </picture>
 
-*Captura de pantalla real de la DSH Web UI: dsh-composer-history instalado y habilitado en la página Plugins (1440×900, dsh-v0.3.0-rc.1, capturada el 2026-12-13).*
+*Captura de pantalla real de la DSH Web UI: el panel de búsqueda inversa de composer-history abierto en una sesión real (1440×900, dsh-v0.3.0-rc.1, capturada el 2026-12-13).*
 
 # dsh-composer-history
 
@@ -449,7 +449,7 @@ pnpm run check:readmes # gate de consistencia de los cinco README
 pnpm run verify:pack   # comprobación de la superficie del paquete
 ```
 
-El banner `docs/assets/dsh-composer-history-hero-real.png` es una captura de pantalla real de la DSH Web UI (1440×900, dsh-v0.3.0-rc.1), con su comando de captura y su selector registrados en [`capture.json`](capture.json); el diagrama sigue generándose programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano, solo con tokens, compartido por los cinco idiomas). `python scripts/gen-readme-assets.py` sigue escribiendo `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`; los banners sintéticos antiguos permanecen en `docs/assets/` y ya no se referencian.
+El banner `docs/assets/dsh-composer-history-hero-real.png` es una captura de pantalla real de la DSH Web UI (1440×900, dsh-v0.3.0-rc.1), mostrando el panel de búsqueda inversa Ctrl+R abierto sobre el compositor de una sesión real, con su comando de captura y su selector registrados en [`capture.json`](capture.json); el diagrama sigue generándose programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano, solo con tokens, compartido por los cinco idiomas). `python scripts/gen-readme-assets.py` sigue escribiendo `docs/assets/dsh-composer-history-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-composer-history-flow-v5-{light,dark}.svg`; los banners sintéticos antiguos permanecen en `docs/assets/` y ya no se referencian.
 
 Temas: `deepseek-harness` · `dsh` · `dsh-plugin` · `web-gui` · `input-history` · `keyboard-shortcuts` · `compaction` · `sliding-context` · `typescript`
 
