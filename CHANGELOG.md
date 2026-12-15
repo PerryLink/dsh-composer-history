@@ -2,8 +2,11 @@
 
 ## [Unreleased]
 
+## [0.8.29] - 2026-12-15
+
 ### Fixed
 
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
 - Docs: refresh the verified-host row in all five READMEs to `dsh-v0.3.0-rc.1` (2026-12-12). No code/API change.
 
 ## [0.8.28] - 2026-12-13

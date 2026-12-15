@@ -8,7 +8,7 @@
 
 # dsh-composer-history
 
-当前版本 `0.8.28`。
+当前版本 `0.8.29`。
 
 **像终端一样按 ↑ 找回历史——你打到一半的草稿一个字都不会丢。**
 
@@ -19,7 +19,7 @@ DeepSeek Harness Web GUI 作曲器的输入历史层：边缘优先的方向键�
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-composer-history?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-composer-history)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-composer-history/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-composer-history/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -301,6 +301,7 @@ harness 核心给每个 dsh 会话提供滑动上下文窗口——与 Claude Co
 | `historyScope` | `'session'` | 历史范围（`session` / `workspace`）：`workspace` 把其他已列表会话的用户消息排在当前会话之前 |
 | `persistHistory` | `true` | 把已发送消息追加到浏览器本地存储 |
 | `maxPersisted` | `200` | 持久化条目上限；`0` = 不限 |
+| `persistSensitive` | `false` | 允许把看似包含凭据的历史/洞察/片段写入明文 localStorage（默认跳过并由启动清理移除旧的凭据形态条目） |
 | `enableSearch` | `true` | 启用 `Ctrl+R` 反向搜索覆盖层 |
 | `searchKeys` | `['Ctrl+R']` | 打开搜索的组合键规格（修饰键 `Ctrl`/`Alt`/`Meta`/`Shift` + 键名）；非法规格会使浏览器 fiber 响亮失败 |
 | `searchCaseSensitive` | `false` | 搜索匹配是否区分字母大小写 |
@@ -381,6 +382,7 @@ profile patch 覆盖示例：
 
 ## 已知限制
 
+- **本地库为明文 localStorage。** 已发送消息、片段、模板与洞察以明文存于同源 `localStorage`；同源的任意脚本（包括其他插件或 XSS）都能读取。自动历史/洞察默认跳过凭据形态条目（sk-/ghp_/Bearer/PEM/JWT/密码赋值等），`persistSensitive: true` 才显式持久化；启动/配置加载时清理旧的凭据形态条目；Ctrl+R 搜索覆盖层的 **Clear stored data** 可一键清空四类本地数据。仍不要把需要保密的输入交给它，或使用不含敏感内容的浏览器 profile。
 - **作曲器 DOM 面。** 拦截锚定宿主私有 DOM：`[data-input-scroll]` 内的 contenteditable `div[data-composer-input]`（0.1.2-alpha.5 / 0.1.2-rc.1 及以后的宿主）；`[data-input-scroll]` 内的旧式 textarea 作曲器（0.1.1-rc.2 及以前）保持匹配。该形状并非公开 API（上游提案 C3 记载插件只能猜测宿主 DOM），未来宿主 DOM 变化可能让拦截静默失效——compat 工作流的 jsdom 冒烟针对打包产物重新断言该面。
 - **逻辑行 vs 视觉行。** 默认 `logical` 按 `\n` 判定（一条自动折行的长消息算一行）；`visual` 通过复制 contenteditable 表面计算盒的隐藏 mirror（每次边缘检查 O(行数·log n) 二分，按草稿/宽度 memoize）测量真实折行。mirror 测量需要真实布局引擎——纯 span 数学已单测覆盖；Lexical 作曲器上测得的 span 保持尽力而为（默认仍为 `logical`）。
 - **持久化历史按浏览器隔离。** 存储位于某一 origin 的 `localStorage`，不在浏览器或机器间同步。损坏载荷静默重置。
@@ -411,7 +413,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| 宿主 | DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 核验）：`engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`；完整门禁链 + profile 安装冒烟通过。 |
+| 宿主 | DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 核验）：`engines.dsh >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；完整门禁链 + profile 安装冒烟通过。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 平台 | 仅 Web GUI（客户端插件；浏览器本地存储；无网络、无原生代码） |
 | 模型 | 任意（不发模型请求——纯 UI 行为） |

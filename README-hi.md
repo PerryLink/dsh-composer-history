@@ -17,7 +17,7 @@ DeepSeek Harness Web GUI कंपोज़र के लिए टर्मि�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-composer-history?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-composer-history)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-composer-history/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-composer-history/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -299,6 +299,7 @@ harness कोर हर dsh सत्र को स्लाइडिंग क
 | `historyScope` | `'session'` | इतिहास स्कोप (`session` / `workspace`): `workspace` अन्य सूचीबद्ध सत्रों के यूज़र संदेश मौजूदा सत्र से पहले जोड़ता है |
 | `persistHistory` | `true` | भेजे गए संदेश ब्राउज़र-लोकल स्टोर में जोड़ें |
 | `maxPersisted` | `200` | अधिकतम पर्सिस्टेड एंट्री; `0` = असीमित |
+| `persistSensitive` | `false` | credential-जैसे history/insights/snippets को plaintext localStorage में रखने दें (डिफ़ॉल्ट रूप से छोड़े जाते हैं और स्टार्टअप पुरानी credential-आकार प्रविष्टियाँ हटा देता है) |
 | `enableSearch` | `true` | `Ctrl+R` रिवर्स-सर्च पैनल सक्षम करें |
 | `searchKeys` | `['Ctrl+R']` | सर्च खोलने वाले chord स्पेक (मॉडिफ़ायर `Ctrl`/`Alt`/`Meta`/`Shift` + एक कुंजी नाम); ग़लत स्पेक ब्राउज़र फ़ाइबर को ज़ोर से विफल करता है |
 | `searchCaseSensitive` | `false` | सर्च में अक्षरों का केस भेद करें या नहीं |
@@ -409,7 +410,7 @@ harness कोर हर dsh सत्र को स्लाइडिंग क
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; पूर्ण गेट श्रृंखला + प्रोफ़ाइल इंस्टॉल स्मोक पास। |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित): `engines.dsh >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; पूर्ण गेट श्रृंखला + प्रोफ़ाइल इंस्टॉल स्मोक पास। |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | प्लेटफ़ॉर्म | केवल Web GUI (क्लाइंट प्लगइन; ब्राउज़र-लोकल स्टोरेज; कोई नेटवर्क नहीं, कोई नेटिव कोड नहीं) |
 | मॉडल | कोई भी (कोई मॉडल अनुरोध नहीं — शुद्ध UI व्यवहार) |

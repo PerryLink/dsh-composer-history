@@ -6,6 +6,8 @@
  * payload resets to empty — recall never depends on this store.
  */
 
+import { isSensitiveText } from './sensitive.ts'
+
 /** Minimal storage face (window.localStorage is structural). */
 export interface StorageLike {
   getItem(key: string): string | null
@@ -73,12 +75,19 @@ export function saveEntries(storage: StorageLike, key: string, entries: readonly
  * @param cap - maximum stored entries, newest kept; 0 means unlimited.
  * @returns the entries actually added, in order.
  */
-export function appendEntries(storage: StorageLike, key: string, texts: readonly string[], cap: number): string[] {
+export function appendEntries(
+  storage: StorageLike,
+  key: string,
+  texts: readonly string[],
+  cap: number,
+  includeSensitive = false,
+): string[] {
   const existing = loadEntries(storage, key)
   const seen = new Set(existing)
   const added: string[] = []
   for (const text of texts) {
     if (text.trim() === '' || seen.has(text)) continue
+    if (!includeSensitive && isSensitiveText(text)) continue
     seen.add(text)
     added.push(text)
     existing.push(text)
@@ -86,6 +95,23 @@ export function appendEntries(storage: StorageLike, key: string, texts: readonly
   if (added.length === 0) return added
   saveEntries(storage, key, cap > 0 ? existing.slice(-cap) : existing)
   return added
+}
+
+/**
+ * Remove previously persisted entries that look like credentials unless the
+ * operator opted in to sensitive persistence. Returns the number removed.
+ * @param storage - readable and writable storage.
+ * @param key - storage key.
+ * @param includeSensitive - when true, leave existing entries untouched.
+ * @returns number of removed entries (0 when nothing changed).
+ */
+export function scrubSensitiveHistory(storage: StorageLike, key: string, includeSensitive = false): number {
+  if (includeSensitive) return 0
+  const existing = loadEntries(storage, key)
+  const clean = existing.filter(entry => !isSensitiveText(entry))
+  if (clean.length === existing.length) return 0
+  saveEntries(storage, key, clean)
+  return existing.length - clean.length
 }
 
 /**

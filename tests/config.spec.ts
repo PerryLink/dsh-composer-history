@@ -28,6 +28,7 @@ describe('Config schema', () => {
       historyScope: 'session',
       persistHistory: true,
       maxPersisted: 200,
+      persistSensitive: false,
       enableSearch: true,
       searchKeys: ['Ctrl+R'],
       searchCaseSensitive: false,

@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   BACKUP_SCHEMA_VERSION,
+  clearStoredData,
   exportBackupJson,
   importBackupJson,
   parseBackup,
@@ -119,5 +120,20 @@ describe('importBackupJson merge and dedupe', () => {
     importBackupJson(target, json, { history: 2, snippets: 1 })
     expect(loadEntries(target, STORE_KEY)).toEqual(['b', 'c'])
     expect(loadSnippets(target).map(item => item.name)).toEqual(['two'])
+  })
+})
+
+describe('clearStoredData', () => {
+  it('empties all four browser-local namespaces', () => {
+    const storage = memoryStorage()
+    saveEntries(storage, STORE_KEY, ['alpha'])
+    upsertSnippet(storage, { name: 'ship-check', text: 'check the build', tags: [], scope: 'global' }, 200)
+    upsertTemplate(storage, { name: 'review', text: 'review {{file}}', description: 'code review' })
+    noteUsage(storage, 'deploy to prod', 'session-1')
+    clearStoredData(storage)
+    expect(loadEntries(storage, STORE_KEY)).toEqual([])
+    expect(loadSnippets(storage)).toEqual([])
+    expect(loadTemplates(storage)).toEqual([])
+    expect(loadUsage(storage)).toEqual([])
   })
 })

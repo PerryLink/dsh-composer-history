@@ -17,7 +17,7 @@ Histórico de entrada estilo terminal para o compositor da Web GUI do DeepSeek H
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-composer-history?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-composer-history)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-composer-history/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-composer-history/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -299,6 +299,7 @@ Chaves mais usadas:
 | `historyScope` | `'session'` | Escopo do histórico (`session` / `workspace`): `workspace` antepõe mensagens de usuário de outras sessões listadas às da sessão atual |
 | `persistHistory` | `true` | Anexa mensagens enviadas ao armazenamento local do navegador |
 | `maxPersisted` | `200` | Máximo de entradas persistidas; `0` = ilimitado |
+| `persistSensitive` | `false` | Permitir histórico/insights/snippets com aparência de credencial no localStorage em texto claro (por padrão são omitidos e a inicialização remove entradas antigas com forma de credencial) |
 | `enableSearch` | `true` | Ativa o painel de busca inversa `Ctrl+R` |
 | `searchKeys` | `['Ctrl+R']` | Especificações de chord que abrem a busca (modificadores `Ctrl`/`Alt`/`Meta`/`Shift` + uma tecla); uma especificação malformada derruba a fibra do navegador |
 | `searchCaseSensitive` | `false` | Se a busca diferencia maiúsculas de minúsculas |
@@ -409,7 +410,7 @@ O único ponto de acoplamento é o DOM privado do host (`div[data-composer-input
 
 | Superfície | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado em 2026-12-12): `engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; cadeia de gates + smoke de instalação de perfil aprovados. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado em 2026-12-12): `engines.dsh >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; cadeia de gates + smoke de instalação de perfil aprovados. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Plataformas | Apenas Web GUI (plugin cliente; armazenamento local do navegador; sem rede, sem código nativo) |
 | Modelo | Qualquer (sem requisições ao modelo — comportamento de UI puro) |

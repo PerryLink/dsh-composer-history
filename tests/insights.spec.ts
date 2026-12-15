@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hintFor, hintText, noteUsage, type StorageLike } from '../src/client/insights.ts'
+import { hintFor, hintText, noteUsage, scrubSensitiveInsights, type StorageLike } from '../src/client/insights.ts'
 import { filterSearchEntries, type SearchEntry } from '../src/client/search.ts'
 
 function memoryStorage(): StorageLike {
@@ -61,5 +61,17 @@ describe('filterSearchEntries', () => {
     expect(filterSearchEntries(entries, 'REPORT', false).map(item => item.text)).toEqual(['draft the report document'])
     expect(filterSearchEntries(entries, 'Report', true)).toEqual([])
     expect(filterSearchEntries(entries, 'summary', false).map(item => item.source)).toEqual(['compacted'])
+  })
+})
+
+describe('sensitive insight filtering', () => {
+  it('does not persist credential-shaped prompts by default and scrubs old records', () => {
+    const storage = memoryStorage()
+    const secret = 'token=sk-abcdefghijklmnopqrstuvwx let us deploy'
+    expect(noteUsage(storage, secret, 's1')).toBeUndefined()
+    expect(hintFor(storage, secret)).toBeUndefined()
+    expect(noteUsage(storage, secret, 's1', true)).toBeDefined()
+    expect(scrubSensitiveInsights(storage, false)).toBe(1)
+    expect(hintFor(storage, secret)).toBeUndefined()
   })
 })

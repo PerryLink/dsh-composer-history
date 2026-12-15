@@ -42,6 +42,8 @@ export interface ComposerHistoryConfig extends RecallOptions {
   readonly persistHistory: boolean
   /** Maximum persisted entries; 0 means unlimited. */
   readonly maxPersisted: number
+  /** Persist automatic history/insights that look like credentials (default false = skip). */
+  readonly persistSensitive: boolean
   /** Enable the reverse-search overlay. */
   readonly enableSearch: boolean
   /** Chord specs opening the search overlay, e.g. 'Ctrl+R'. */
@@ -94,6 +96,7 @@ const FIELDS = {
   historyScope: z.union([z.const('session'), z.const('workspace')]).default('session'),
   persistHistory: z.boolean().default(true),
   maxPersisted: z.number().step(1).min(0).default(200),
+  persistSensitive: z.boolean().default(false),
   enableSearch: z.boolean().default(true),
   searchKeys: z.array(z.string()).default(['Ctrl+R']),
   searchCaseSensitive: z.boolean().default(false),

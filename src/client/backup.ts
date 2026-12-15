@@ -20,6 +20,19 @@ import { isSnippetRecord, loadSnippets, saveSnippets, type SnippetRecord } from 
 import { isTemplateRecord, loadTemplates, MAX_TEMPLATES, saveTemplates, type TemplateRecord } from './templates.ts'
 import { isUsageRecord, loadUsage, MAX_INSIGHT_RECORDS, saveUsage, type UsageRecord } from './insights.ts'
 
+/**
+ * Explicit user cleanup: replace all four browser-local namespaces with empty
+ * payloads. Used by the search overlay's "Clear stored data" action; leaves
+ * the plugin functional and keeps the versioned keys valid.
+ * @param storage - writable storage.
+ */
+export function clearStoredData(storage: StorageLike): void {
+  saveEntries(storage, STORE_KEY, [])
+  saveSnippets(storage, [])
+  saveTemplates(storage, [])
+  saveUsage(storage, [])
+}
+
 /** Current backup envelope version; the first released format. */
 export const BACKUP_SCHEMA_VERSION = 1
 

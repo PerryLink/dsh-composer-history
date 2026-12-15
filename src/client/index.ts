@@ -43,12 +43,13 @@ import type { SearchEntry } from './search.ts'
 import { createCompactionNotice, type CompactionNotice } from './compaction-notice.ts'
 import { compactionAfter, latestCompactionSeq } from './compaction-watch.ts'
 import { chatNodes, chatSourceFor, type ChatTargetSource, type UiConversationFace } from './session-nodes.ts'
-import { STORE_KEY, appendEntries, loadEntries, safeStorage } from './history-store.ts'
+import { STORE_KEY, appendEntries, loadEntries, safeStorage, scrubSensitiveHistory } from './history-store.ts'
 import { loadSnippets, noteSnippetUse, parseSnippetCommand, saveCommandText, upsertSnippet, type SnippetRecord } from './snippets.ts'
 import { fillTemplate, loadTemplates } from './templates.ts'
-import { hintFor, hintText, noteUsage } from './insights.ts'
+import { hintFor, hintText, noteUsage, scrubSensitiveInsights } from './insights.ts'
 import { createDraftHint, createTransientNotice } from './notice.ts'
-import { exportBackupJson, importBackupJson, type ImportReport } from './backup.ts'
+import { clearStoredData, exportBackupJson, importBackupJson, type ImportReport } from './backup.ts'
+import { isSensitiveText } from './sensitive.ts'
 
 // No `Config` export here: the Host face owns the schema. A Client face that
 // exports a Config schema keeps Cordis's own configuration and cannot receive
@@ -203,6 +204,12 @@ export function apply(ctx: ClientContext, config: Partial<ComposerHistoryConfig>
       const options = snapshot.status === 'ready' && snapshot.value !== undefined
         ? resolveConfig(snapshot.value)
         : fallback
+      if (storage !== undefined) {
+        // Remove any credential-looking entries persisted by older builds
+        // (unless the operator explicitly opted in to sensitive persistence).
+        scrubSensitiveHistory(storage, STORE_KEY, options.persistSensitive)
+        scrubSensitiveInsights(storage, options.persistSensitive)
+      }
       // Install first, tear the previous wiring down only after the new one
       // exists: a throwing install keeps the previous listeners alive instead
       // of leaving the composer with none (and never partially registers).
@@ -325,6 +332,10 @@ function installWiring(ctx: ClientContext, options: ComposerHistoryConfig, stora
       const text = saveCommandText(input.draft)
       if (text === '') {
         transient?.show(`snippet ${command.name}: nothing to save (draft after the command is empty)`, 'error')
+        return true
+      }
+      if (!options.persistSensitive && isSensitiveText(text)) {
+        transient?.show('snippet looks like it contains a credential; not saved (set persistSensitive: true to override)', 'error')
         return true
       }
       try {
@@ -549,6 +560,14 @@ function installWiring(ctx: ClientContext, options: ComposerHistoryConfig, stora
             { label: 'Copy JSON', onClick: copyBackup },
             { label: 'Import file', onClick: importBackupFile },
             { label: 'Paste JSON', onClick: importBackupPaste },
+            {
+              label: 'Clear stored data',
+              onClick: () => {
+                if (storage === undefined) return
+                clearStoredData(storage)
+                transient?.show('stored composer data cleared')
+              },
+            },
           ]
       overlay.open(composer, entries, options.searchCaseSensitive, actions)
     },
@@ -600,11 +619,11 @@ function installWiring(ctx: ClientContext, options: ComposerHistoryConfig, stora
     const seq = typeof last?.seq === 'number' ? last.seq : -1
     if (nodes.length === lastSync.length && seq === lastSync.seq) return
     lastSync = { length: nodes.length, seq }
-    const added = appendEntries(storage, STORE_KEY, extractPersist(nodes), options.maxPersisted)
+    const added = appendEntries(storage, STORE_KEY, extractPersist(nodes), options.maxPersisted, options.persistSensitive)
     // Reuse insights: every newly committed user message lands one usage
     // record so the hint can report "used M times across N sessions".
     if (options.enableInsights) {
-      for (const text of added) noteUsage(storage, text, currentSessionId() ?? '')
+      for (const text of added) noteUsage(storage, text, currentSessionId() ?? '', options.persistSensitive)
     }
   }
 

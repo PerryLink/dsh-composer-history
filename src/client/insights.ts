@@ -1,3 +1,5 @@
+import { isSensitiveText } from './sensitive.ts'
+
 /**
  * Reuse insights: browser-local statistics over which prompt texts the
  * user keeps sending. Every committed user message (and every snippet
@@ -86,9 +88,15 @@ export function loadUsage(storage: StorageLike): UsageRecord[] {
  * @param sessionId - the session it was used in ('' when unknown).
  * @returns the updated record, or undefined when the text was filtered out.
  */
-export function noteUsage(storage: StorageLike, text: string, sessionId: string): UsageRecord | undefined {
+export function noteUsage(
+  storage: StorageLike,
+  text: string,
+  sessionId: string,
+  includeSensitive = false,
+): UsageRecord | undefined {
   const trimmed = text.trim()
   if (trimmed.length < MIN_REUSABLE_LENGTH) return undefined
+  if (!includeSensitive && isSensitiveText(trimmed)) return undefined
   const existing = loadUsage(storage)
   const index = existing.findIndex(item => item.text === trimmed)
   const now = Date.now()
@@ -118,6 +126,22 @@ export function noteUsage(storage: StorageLike, text: string, sessionId: string)
 export function saveUsage(storage: StorageLike, records: readonly UsageRecord[]): void {
   const payload: StoredShape = { v: INSIGHT_STORE_VERSION, records: [...records] }
   storage.setItem(INSIGHT_STORE_KEY, JSON.stringify(payload))
+}
+
+/**
+ * Drop previously persisted usage records whose prompt text looks sensitive
+ * unless the operator explicitly opted in. Returns the number removed.
+ * @param storage - readable and writable storage.
+ * @param includeSensitive - when true, leaves existing records untouched.
+ * @returns number of removed records.
+ */
+export function scrubSensitiveInsights(storage: StorageLike, includeSensitive = false): number {
+  if (includeSensitive) return 0
+  const existing = loadUsage(storage)
+  const clean = existing.filter(record => !isSensitiveText(record.text))
+  if (clean.length === existing.length) return 0
+  saveUsage(storage, clean)
+  return existing.length - clean.length
 }
 
 /**
