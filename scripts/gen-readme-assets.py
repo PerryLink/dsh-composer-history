@@ -25,6 +25,7 @@ Needs: Pillow and the Windows fonts msyh.ttc / msyhbd.ttc / consola.ttf.
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
@@ -34,6 +35,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 NAME = "dsh-composer-history"
 
 FONT_DIR = r"C:\Windows\Fonts"
@@ -472,7 +475,7 @@ def flow_svg(theme: str) -> str:
 
     # header ----------------------------------------------------------------
     add(t(48, 54, "DraftRecall state machine", 22, c["text"], weight=700))
-    add(t(1052, 54, "dsh-composer-history · v0.8.18", 14, c["faint"],
+    add(t(1052, 54, f"dsh-composer-history · v{PACKAGE_VERSION}", 14, c["faint"],
           anchor="end", mono=True))
     add(t(48, 82, "keydown → gate → transition → single write path (setDraft); "
                   "recall edits the draft, only Enter sends", 14, c["sub"]))
