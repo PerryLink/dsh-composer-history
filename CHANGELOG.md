@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.8.30] - 2026-12-15
+
+### Fixed
+
+- Docs/assets: refreshed README flow-v5 diagram version for 0.8.30 and synced current-version lines.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
+
 ## [0.8.29] - 2026-12-15
 
 ### Fixed
