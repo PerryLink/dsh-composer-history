@@ -12,7 +12,7 @@
 
 Historial de entrada estilo terminal para el compositor de la Web GUI de DeepSeek Harness: recuperación con flechas con prioridad de borde, persistencia local del navegador, búsqueda inversa con, `Ctrl+R` y bibliotecas de fragmentos y plantillas, todo dentro del borrador ordinario.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -411,7 +411,7 @@ El único punto de acoplamiento es el DOM privado del host (`div[data-composer-i
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado el 2026-12-12): `engines.dsh >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; cadena de puertas + prueba de instalación de perfil superadas. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4` (verificado el 2026-12-18): `engines.dsh >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; cadena de puertas + prueba de instalación de perfil superadas. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Plataformas | Solo Web GUI (plugin cliente; almacenamiento local del navegador; sin red, sin código nativo) |
 | Modelo | Cualquiera (sin peticiones al modelo — comportamiento de UI puro) |
