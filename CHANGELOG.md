@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.8.32] - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
+
 ## [0.8.31] - 2026-12-18
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.4 and refresh the README verification stamps; devDependencies/toolchain pins are aligned to 0.3.0-rc.4 (engines.dsh/peers only append >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
