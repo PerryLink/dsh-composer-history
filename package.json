@@ -184,5 +184,8 @@
   "author": {
     "name": "PerryLink",
     "url": "https://github.com/PerryLink"
+  },
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-composer-history/issues"
   }
 }
