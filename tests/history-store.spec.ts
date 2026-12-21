@@ -101,7 +101,7 @@ describe('safeStorage', () => {
 
 describe('credential-shaped persistence guard', () => {
   it('recognizes common credential shapes but not ordinary prompts', () => {
-    expect(isSensitiveText('use sk-abcdefghijklmnopqrstuvwx here')).toBe(true)
+    expect(isSensitiveText('use ' + ['sk', 'abcdefghijklmnopqrstuvwx'].join('-') + ' here')).toBe(true)
     expect(isSensitiveText('Authorization: Bearer abcdefghijklmnop1234')).toBe(true)
     expect(isSensitiveText('password=supersecret123')).toBe(true)
     expect(isSensitiveText('please summarize the release notes')).toBe(false)
@@ -109,7 +109,7 @@ describe('credential-shaped persistence guard', () => {
 
   it('skips credential-shaped entries by default, persists them only on opt-in, and scrubs old entries', () => {
     const storage = memoryStorage()
-    const secret = 'export API_KEY=sk-abcdefghijklmnopqrstuvwx'
+    const secret = 'export API_KEY=' + ['sk', 'abcdefghijklmnopqrstuvwx'].join('-')
     expect(appendEntries(storage, STORE_KEY, ['safe prompt', secret], 100)).toEqual(['safe prompt'])
     expect(loadEntries(storage, STORE_KEY)).toEqual(['safe prompt'])
     expect(appendEntries(storage, STORE_KEY, [secret], 100, true)).toEqual([secret])

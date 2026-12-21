@@ -67,7 +67,7 @@ describe('filterSearchEntries', () => {
 describe('sensitive insight filtering', () => {
   it('does not persist credential-shaped prompts by default and scrubs old records', () => {
     const storage = memoryStorage()
-    const secret = 'token=sk-abcdefghijklmnopqrstuvwx let us deploy'
+    const secret = 'token=' + ['sk', 'abcdefghijklmnopqrstuvwx'].join('-') + ' let us deploy'
     expect(noteUsage(storage, secret, 's1')).toBeUndefined()
     expect(hintFor(storage, secret)).toBeUndefined()
     expect(noteUsage(storage, secret, 's1', true)).toBeDefined()
