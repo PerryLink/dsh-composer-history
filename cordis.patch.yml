@@ -3,5 +3,5 @@
 # from the Config schema). Mirrors the registration block documented in
 # README.md § Installation.
 - insert:
-    - id: perrylink-composer-history
+    - id: composer-history
       name: dsh-composer-history
