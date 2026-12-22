@@ -12,59 +12,6 @@
     "sha256": "8796d825337f1cba584a6f1c7be8058ac70e6bb695b81c3c95bf4eec5f73349d",
     "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3125",
     "selector": "[aria-label=\"Search composer history\"]",
-    "notes": "The 0.8.27 hero could not open this overlay: the Client face exported a Config schema, so client-modules refused the Host-synced configuration and the browser half never activated. With the schema kept on the Host face only, Ctrl+R opens the overlay over a live composer and lists six entries (five seeded browser-local entries plus the session's committed user message); typing 'compaction' filters to one match and ArrowUp recalls the session message. capture.json records the assertion details."
-  },
-  {
-    "path": "docs/assets/dsh-composer-history-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-composer-history terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "real": false,
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-composer-history-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-composer-history banner (zh, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-composer-history-hero-zh-dark.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-composer-history banner (zh, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-composer-history-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-composer-history banner (en, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-composer-history-hero-en-dark.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-composer-history banner (en, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-composer-history-hero.png",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-composer-history hero",
-    "caption": "Superseded synthetic hero, kept for history.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
+    "notes": "With the Config schema kept on the Host face only, Ctrl+R opens the overlay over a live composer and lists six entries (five seeded browser-local entries plus the session's committed user message); typing 'compaction' filters to one match and ArrowUp recalls the session message."
   }
 ]

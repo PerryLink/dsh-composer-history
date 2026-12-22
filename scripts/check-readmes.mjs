@@ -1,20 +1,14 @@
 /**
- * README consistency gate: every localized README must carry the same set of
- * backtick-quoted identifier tokens in table first columns (config field
- * names, key names) as the English README.md. Headings and prose are
- * intentionally translated and stay out of scope; code identifiers are
- * language-neutral, so a newly added config field that missed one language
- * fails this check loudly.
+ * Bilingual README consistency gate (v2.1): README.md (zh) and README-en.md (en)
+ * must carry the same set of backtick-quoted identifier tokens in table first
+ * columns (config field names, key names).
  */
-import { readFileSync, readdirSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 const root = process.cwd()
 const tokenPattern = /^\|\s*`([A-Za-z][A-Za-z0-9]*)`\s*\|/gm
-
-const files = readdirSync(root)
-  .filter(name => /^README.*\.md$/.test(name))
-  .sort()
+const files = ['README.md', 'README-en.md']
 
 const collect = (file) => {
   const text = readFileSync(join(root, file), 'utf8')

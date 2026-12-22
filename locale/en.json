@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Composer History",
-    "description": "Press ↑ like it's a terminal — and keep your half-typed draft intact."
+    "description": "Press ↑ like it's a terminal — and keep your half-typed draft intact.",
+    "detail": "README-en.md"
   }
 }

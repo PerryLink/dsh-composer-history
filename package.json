@@ -106,7 +106,6 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "web-gui",
     "composer",
@@ -114,10 +113,7 @@
     "keyboard-shortcuts",
     "terminal",
     "compaction",
-    "sliding-context",
-    "context-window",
-    "typescript",
-    "ui"
+    "context-window"
   ],
   "engines": {
     "node": ">=24.9.0 <25",
