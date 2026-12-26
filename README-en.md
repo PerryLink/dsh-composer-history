@@ -35,6 +35,8 @@ dsh plugin --profile web add dsh-composer-history
 2. Reload or restart the DSH Web GUI; the plugin attaches automatically to the composer input.
 3. Press `↑` on the first line to recall prior prompts, press `↓` or `Esc` to return to your stashed draft, or press `Ctrl+R` to open the reverse-search overlay.
 
+> **Scope note**: Works in **DSH Web GUI only** (not `dsh tui`). History and snippets are stored in browser `localStorage` per origin — export a JSON backup before clearing browser site data.
+
 ## Core Capabilities
 
 - **Edge-First Recall & Lossless Draft Stashing**: Intercepts arrow keys only at top/bottom edges, stashes `{ draft, caret }` before browsing history, and restores it cleanly at the bottom or on `Esc`.
