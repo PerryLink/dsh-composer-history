@@ -2,7 +2,7 @@
   "name": "dsh-composer-history",
   "version": "0.8.35",
   "description": "Terminal-style input history for DeepSeek Harness web composer: edge-first arrows with draft/caret restore, browser-local history, Ctrl+R reverse search, workspace-scoped recall, configurable keys, and compaction-aware /compact notice.",
-  "packageManager": "pnpm@11.7.0",
+  "packageManager": "pnpm@11.28.5",
   "repository": {
     "type": "git",
     "url": "https://github.com/PerryLink/dsh-composer-history.git"
@@ -56,7 +56,10 @@
         "@deepseek-ai/dsh-client-ui-input-trigger",
         "@deepseek-ai/dsh-client-ui-settings"
       ]
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "dshWorkshop": {
     "schema": "omdsh-workshop-package/v1",
@@ -114,7 +117,9 @@
     "keyboard-shortcuts",
     "terminal",
     "compaction",
-    "context-window"
+    "context-window",
+    "dsh",
+    "perrylink"
   ],
   "engines": {
     "node": ">=24.9.0 <25",

@@ -20,6 +20,11 @@ dsh plugin --profile web add dsh-composer-history
 > npm 累计下载量：**19,901**（2026-08-14 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-14:2026-12-21/dsh-composer-history)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
 
+
+### 装完后第一句试试
+
+> 使用 dsh-composer-history 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-composer-history` 是面向 DeepSeek Harness Web GUI 作曲器的纯前端输入历史插件。它在不改动会话发送机制的前提下，提供边缘优先的 `ArrowUp` / `ArrowDown` 历史召回、未发送草稿暂存与 `Esc` 恢复、浏览器 `localStorage` 持久化、`Ctrl+R` 反向搜索、片段/模板库、复用统计、压缩摘要感知与版本化 JSON 备份。
@@ -36,6 +41,11 @@ dsh plugin --profile web add dsh-composer-history
 3. 在输入框首行按 `↑` 召回上一条历史、按 `↓` 或 `Esc` 回到正在编辑的草稿，或按 `Ctrl+R` 打开反向搜索浮层。
 
 > **适用范围提示**：仅作用于 **DSH Web GUI**（不适用于 `dsh tui` 终端界面）；历史与片段默认保存在当前浏览器源的 `localStorage` 中，清理浏览器站点数据前请先用内置 JSON 导出功能备份。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -83,7 +93,7 @@ dsh plugin --profile web add dsh-composer-history
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
 <!-- automd:compat -->
 
 ## 扩展与进阶
