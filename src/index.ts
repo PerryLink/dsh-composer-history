@@ -18,6 +18,7 @@
  * @module dsh-composer-history
  */
 import type { Context } from '@deepseek-ai/cordis'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 // Type-only: declares the `ctx.settings` (SettingsForms) Context merge.
 import type {} from '@deepseek-ai/dsh-settings'
 import type { ComposerHistoryLiveConfig } from './client/config.ts'
@@ -54,8 +55,8 @@ export const SETTINGS_ENTRY_ID = 'composer-history'
  *   reads no field of it, and the parameter documents the contract).
  */
 export function apply(ctx: Context, _config: ComposerHistoryLiveConfig): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   // Consumer: the optional settings service is consumed through ctx.inject(...); without a settings provider the entry claims nothing.
   // Service Provider: none — the entry's own live Config IS the namespace its form projects.
   ctx.inject(['settings'], (settingsCtx) => {

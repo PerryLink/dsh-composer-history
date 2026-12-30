@@ -49,7 +49,7 @@ export default defineConfig([
     clean: false,
     // ESM output under a "type": "module" package must land on .js, not .mjs.
     fixedExtension: false,
-    deps: { neverBundle: [/^node:/] },
+    deps: { neverBundle: [/^@perrylink\/dsh-core(?:\/|$)/, /^node:/] },
   },
   {
     name: `${PLUGIN_ID}/client`,
