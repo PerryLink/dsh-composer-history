@@ -23,7 +23,7 @@ dsh plugin --profile web add dsh-composer-history
 
 ### 装完后第一句试试
 
-> 使用 dsh-composer-history 对当前工作区执行一次快速检查并输出结构化摘要。
+> 在 DSH Web 输入框首行按 `↑` 召回上一条历史、按 `Ctrl+R` 打开反向搜索浮层，或输入 `/save` 保存常用提示词片段。
 
 ## 简介
 
@@ -93,8 +93,8 @@ dsh plugin --profile web add dsh-composer-history
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
-<!-- automd:compat -->
+DSH `>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
+<!-- /automd:compat -->
 
 ## 扩展与进阶
 
@@ -123,3 +123,4 @@ pnpm run check
 基于 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
