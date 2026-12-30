@@ -164,7 +164,8 @@
     "tsdown": "^0.22.14",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0",
-    "@deepseek-ai/dsh-working-directory": "0.4.0-alpha.1"
+    "@deepseek-ai/dsh-working-directory": "0.4.0-alpha.1",
+    "@perrylink/dsh-core": "^0.1.0"
   },
   "scripts": {
     "coverage": "vitest run --coverage",
